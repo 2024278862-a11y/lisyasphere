@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LISYASPHERE | Hobby</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Pill Live Clock (#liveClock) */
+        .header-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .site-header .live-clock {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.55rem 1.25rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: #fff5f0;
+            background: rgba(34, 4, 10, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* Distinct Editorial Header for Hobby */
+        .hobby-editorial-banner {
+            position: relative;
+            overflow: hidden;
+            padding: 6.5rem 0 3.25rem;
+            background:
+                radial-gradient(circle at 18% 35%, rgba(243, 199, 184, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 86% 24%, rgba(255, 248, 244, 0.18) 0%, rgba(122, 22, 46, 0.34) 40%, rgba(26, 3, 8, 0.96) 85%),
+                linear-gradient(135deg, #1b0207 0%, #4b0918 55%, #230309 100%);
+            border-bottom: 1px solid rgba(243, 199, 184, 0.18);
+        }
+
+        .hobby-banner-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .hobby-banner-note {
+            max-width: 340px;
+            padding: 0.9rem 1.15rem;
+            border-left: 2px solid rgba(243, 199, 184, 0.65);
+            background: rgba(255, 245, 240, 0.04);
+            font-size: 0.84rem;
+            line-height: 1.6;
+            color: rgba(255, 245, 240, 0.82);
+        }
+
+        /* Editorial 4-Box Showcase (Distinct From Gallery Grid) */
+        .hobby-showcase-wrap {
+            padding: 3.75rem 0 5rem;
+        }
+
+        .hobby-editorial-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2.25rem 2rem;
+        }
+
+        .editorial-hobby-box {
+            position: relative;
+            display: grid;
+            grid-template-columns: 155px 1fr;
+            gap: 1.35rem;
+            align-items: stretch;
+            padding: 1.25rem;
+            border-radius: 22px;
+            cursor: pointer;
+            background: linear-gradient(145deg, rgba(255, 245, 240, 0.08), rgba(45, 5, 15, 0.72));
+            border: 1px solid rgba(243, 199, 184, 0.24);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
+            transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .editorial-hobby-box:hover {
+            transform: translateY(-5px);
+            border-color: rgba(243, 199, 184, 0.75);
+            background: linear-gradient(145deg, rgba(255, 245, 240, 0.12), rgba(66, 8, 22, 0.82));
+        }
+
+        .editorial-visual-slot {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            min-height: 195px;
+            background: linear-gradient(160deg, rgba(122, 22, 46, 0.5), rgba(20, 2, 6, 0.95));
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .editorial-visual-slot img,
+        .editorial-visual-slot video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.45s ease;
+        }
+
+        .editorial-hobby-box:hover .editorial-visual-slot img,
+        .editorial-hobby-box:hover .editorial-visual-slot video {
+            transform: scale(1.05);
+        }
+
+        .editorial-slot-placeholder {
+            width: 100%;
+            height: 100%;
+            min-height: 195px;
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 0.35rem;
+            color: #fff5f0;
+        }
+
+        .editorial-slot-placeholder .slot-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 2rem;
+            line-height: 1;
+            color: rgba(243, 199, 184, 0.9);
+        }
+
+        .editorial-slot-placeholder .slot-hint {
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255, 245, 240, 0.68);
+        }
+
+        .editorial-text-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.85rem;
+            padding: 0.25rem 0.2rem;
+        }
+
+        .editorial-top-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(243, 199, 184, 0.85);
+        }
+
+        .editorial-hobby-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.65rem;
+            font-weight: 600;
+            line-height: 1.15;
+            color: #fff5f0;
+            margin: 0.35rem 0 0.55rem;
+        }
+
+        .editorial-hobby-desc {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: rgba(255, 245, 240, 0.84);
+            margin: 0;
+        }
+
+        .editorial-bottom-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .editorial-media-count {
+            font-size: 0.74rem;
+            color: rgba(255, 245, 240, 0.7);
+        }
+
+        .editorial-open-btn {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #fff5f0;
+            padding: 0.42rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(243, 199, 184, 0.16);
+            border: 1px solid rgba(243, 199, 184, 0.45);
+        }
+
+        /* 3-Frame Picker Grid Inside Modal */
+        .hobby-three-frames-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.1rem;
+            padding: 1.25rem 1.4rem;
+            background: rgba(18, 2, 6, 0.55);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .hobby-frame-card {
+            cursor: pointer;
+            border-radius: 16px;
+            overflow: hidden;
+            background: rgba(255, 245, 240, 0.06);
+            border: 1px solid rgba(243, 199, 184, 0.25);
+            transition: transform 0.22s ease, border-color 0.22s ease;
+        }
+
+        .hobby-frame-card:hover,
+        .hobby-frame-card.active {
+            transform: translateY(-3px);
+            border-color: rgba(243, 199, 184, 0.85);
+        }
+
+        .hobby-frame-media {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            background: #120105;
+            overflow: hidden;
+        }
+
+        .hobby-frame-media img,
+        .hobby-frame-media video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hobby-frame-badge {
+            position: absolute;
+            bottom: 0.5rem;
+            right: 0.5rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 7px;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #fff5f0;
+            background: rgba(122, 22, 46, 0.88);
+            border: 1px solid rgba(243, 199, 184, 0.5);
+        }
+
+        .hobby-frame-placeholder {
+            width: 100%;
+            height: 100%;
+            padding: 0.75rem;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 0.25rem;
+            color: #fff5f0;
+        }
+
+        .hobby-frame-placeholder strong {
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            color: #f3c7b8;
+        }
+
+        .hobby-frame-placeholder small {
+            font-size: 0.68rem;
+            color: rgba(255, 245, 240, 0.72);
+            word-break: break-all;
+        }
+
+        .hobby-frame-label {
+            padding: 0.65rem 0.8rem;
+            font-size: 0.78rem;
+            line-height: 1.4;
+            color: rgba(255, 245, 240, 0.88);
+        }
+
+        /* Full Screen Viewer Modal (Photos + Videos + Next/Prev + English Caption) */
+        .hobby-full-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: rgba(12, 2, 5, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .hobby-full-modal.open {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .hobby-modal-shell {
+            width: 100%;
+            max-width: 920px;
+            margin: auto;
+            border-radius: 24px;
+            overflow: hidden;
+            background: rgba(38, 5, 13, 0.96);
+            border: 1px solid rgba(243, 199, 184, 0.38);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
+        }
+
+        .hobby-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.05rem 1.4rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(20, 2, 6, 0.55);
+        }
+
+        .hobby-modal-topic {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: #fff5f0;
+            margin: 0;
+        }
+
+        .hobby-modal-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hobby-glass-btn {
+            cursor: pointer;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.09);
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.45rem 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        .hobby-glass-btn:hover {
+            background: rgba(243, 199, 184, 0.24);
+            border-color: rgba(243, 199, 184, 0.75);
+        }
+
+        .hobby-stage-wrap {
+            position: relative;
+            background: #110104;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 260px;
+            max-height: 55vh;
+            overflow: hidden;
+        }
+
+        .hobby-stage-wrap img,
+        .hobby-stage-wrap video {
+            width: 100%;
+            max-height: 55vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .hobby-stage-empty {
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            color: #fff5f0;
+        }
+
+        .hobby-stage-empty p {
+            margin: 0.4rem 0 0;
+            font-size: 0.86rem;
+            color: rgba(255, 245, 240, 0.72);
+        }
+
+        .hobby-modal-footer {
+            padding: 1.2rem 1.5rem 1.35rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .hobby-modal-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .hobby-type-pill {
+            padding: 0.24rem 0.7rem;
+            border-radius: 8px;
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #fff5f0;
+            background: rgba(122, 22, 46, 0.75);
+            border: 1px solid rgba(243, 199, 184, 0.45);
+        }
+
+        .hobby-modal-counter {
+            font-size: 0.78rem;
+            color: rgba(255, 245, 240, 0.72);
+        }
+
+        .hobby-modal-caption {
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: #fff5f0;
+            margin: 0;
+        }
+
+        .hobby-thumbs-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .hobby-thumb-chip {
+            cursor: pointer;
+            padding: 0.35rem 0.7rem;
+            border-radius: 9px;
+            font-size: 0.72rem;
+            color: rgba(255, 245, 240, 0.8);
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .hobby-thumb-chip.active {
+            color: #ffffff;
+            background: rgba(243, 199, 184, 0.24);
+            border-color: rgba(243, 199, 184, 0.8);
+        }
+
+        /* Floating Back To Top Arrow */
+        .floating-back-top {
+            position: fixed;
+            right: 1.5rem;
+            bottom: 1.5rem;
+            z-index: 950;
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.2rem;
+            color: #ffffff;
+            background: rgba(122, 22, 46, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(243, 199, 184, 0.55);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+
+        .floating-back-top:hover {
+            transform: translateY(-3px);
+            background: rgba(155, 28, 58, 0.92);
+        }
+
+        @media (max-width: 900px) {
+            .hobby-editorial-grid,
+            .hobby-three-frames-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .editorial-hobby-box {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Playlist Section Inside hobby.html */
+        .hobby-playlist-section {
+            padding: 0 0 5.5rem;
+        }
+
+        .hobby-playlist-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-top: 2.75rem;
+            margin-bottom: 2rem;
+            border-top: 1px solid rgba(243, 199, 184, 0.18);
+        }
+
+        .playlist-sub-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.1rem, 4vw, 3rem);
+            font-weight: 500;
+            line-height: 1.05;
+            color: #fff5f0;
+            margin: 0.35rem 0 0;
+        }
+
+        .playlist-sub-lead {
+            max-width: 360px;
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: rgba(255, 245, 240, 0.78);
+            margin: 0;
+        }
+
+        .playlist-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.75rem;
+        }
+
+        .song-glass-card {
+            border-radius: 22px;
+            padding: 1.5rem;
+            background: linear-gradient(145deg, rgba(255, 245, 240, 0.08), rgba(45, 5, 15, 0.74));
+            border: 1px solid rgba(243, 199, 184, 0.24);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.36);
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .song-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(243, 199, 184, 0.88);
+        }
+
+        .song-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #fff5f0;
+            margin: 0;
+        }
+
+        .song-artist {
+            font-size: 0.9rem;
+            color: rgba(243, 199, 184, 0.9);
+            margin: 0.15rem 0 0;
+        }
+
+        .song-note {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: rgba(255, 245, 240, 0.82);
+            margin: 0;
+        }
+
+        .song-glass-card audio {
+            width: 100%;
+            margin-top: 0.25rem;
+            filter: invert(0.92) hue-rotate(155deg);
+            border-radius: 12px;
+        }
+
+        .song-link {
+            align-self: flex-start;
+            text-decoration: none;
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #fff5f0;
+            padding: 0.48rem 0.95rem;
+            border-radius: 999px;
+            background: rgba(243, 199, 184, 0.16);
+            border: 1px solid rgba(243, 199, 184, 0.45);
+        }
+
+        @media (max-width: 820px) {
+            .playlist-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+
+    <!-- Top Navigation Bar -->
+    <header class="site-header">
+        <a href="index.html" class="brand-logo">
+            <span class="brand-star" aria-hidden="true">&#10022;</span>
+            <span class="brand-main">LISYASPHERE</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="biodata.html">Biodata</a></li>
+                <li><a href="experience.html">Experience</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="family.html">Family</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="hobby.html" class="active">Hobby</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-meta">
+            <span class="live-clock" id="liveClock" aria-label="Live Local Time">00 00 00</span>
+            <a href="index.html" class="pill-btn outline-only">&larr; Home</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hobby-editorial-banner">
+            <div class="container hobby-banner-meta">
+                <div>
+                    <div class="section-eyebrow">
+                        <span>06 / PERSONAL HOBBIES</span>
+                        <span class="eyebrow-line"></span>
+                    </div>
+                    <h1 class="page-heading">
+                        My <span class="kinetic-word">Hobby.</span>
+                    </h1>
+                    <p class="page-lead">
+                        Four everyday escapes that bring joy, calm, and excitement beyond my routine.
+                    </p>
+                </div>
+                <div class="hobby-banner-note">
+                    Click any hobby box to open the full-screen photo and video view with next and previous controls.
+                </div>
+            </div>
+        </section>
+
+        <!-- 4 Editorial Hobby Boxes -->
+        <section class="hobby-showcase-wrap">
+            <div class="container">
+                <div class="hobby-editorial-grid">
+
+                    <!-- Box 1: LISTENING TO KPOP -->
+                    <article class="editorial-hobby-box" data-hobby="concert">
+                        <div class="editorial-visual-slot">
+                            <img src="images/hobby-concert-cover.jpg" alt="Listening to Kpop"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="editorial-slot-placeholder" style="display: none;">
+                                <span class="slot-num">01</span>
+                                <span class="slot-hint">Photo &amp; Video</span>
+                            </div>
+                        </div>
+                        <div class="editorial-text-col">
+                            <div>
+                                <div class="editorial-top-line">
+                                    <span>HOBBY 01</span>
+                                    <span>KPOP &amp; MUSIC</span>
+                                </div>
+                                <h2 class="editorial-hobby-title">Listening to Kpop</h2>
+                                <p class="editorial-hobby-desc">
+                                    Singing along to favourite tracks under stage lights and holding onto the rush of live performances.
+                                </p>
+                            </div>
+                            <div class="editorial-bottom-bar">
+                                <span class="editorial-media-count" id="count-concert">3 Frames (Photos &amp; Videos)</span>
+                                <span class="editorial-open-btn">Full View &rarr;</span>
+                            </div>
+                        </div>
+                    </article>
+
+                 <!-- Box 2: ENJOY KDRAMA AND CHINESE DRAMA -->
+                    <article class="editorial-hobby-box" data-hobby="drama">
+                        <div class="editorial-visual-slot">
+                            <img src="images/hobby-drama-cover.jpg" alt="Enjoy KDrama and Chinese Drama"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="editorial-slot-placeholder" style="display: none;">
+                                <span class="slot-num">02</span>
+                                <span class="slot-hint">Photo &amp; Video</span>
+                            </div>
+                        </div>
+                        <div class="editorial-text-col">
+                            <div>
+                                <div class="editorial-top-line">
+                                    <span>HOBBY 02</span>
+                                    <span>DRAMA SERIES</span>
+                                </div>
+                                <h2 class="editorial-hobby-title">Enjoy KDrama &amp; Chinese Drama</h2>
+                                <p class="editorial-hobby-desc">
+                                    Getting swept into emotional storylines, memorable OSTs, and late-night episodes that feel like a reset.
+                                </p>
+                            </div>
+                            <div class="editorial-bottom-bar">
+                                <span class="editorial-media-count" id="count-drama">3 Frames (Photos &amp; Photos)</span>
+                                <span class="editorial-open-btn">Full View &rarr;</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Box 3: READING -->
+                    <article class="editorial-hobby-box" data-hobby="novel">
+                        <div class="editorial-visual-slot">
+                            <img src="images/hobby-novel-cover.jpg" alt="Reading"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="editorial-slot-placeholder" style="display: none;">
+                                <span class="slot-num">03</span>
+                                <span class="slot-hint">Photo &amp; Photo</span>
+                            </div>
+                        </div>
+                        <div class="editorial-text-col">
+                            <div>
+                                <div class="editorial-top-line">
+                                    <span>HOBBY 03</span>
+                                    <span>READING</span>
+                                </div>
+                                <h2 class="editorial-hobby-title">Reading</h2>
+                                <p class="editorial-hobby-desc">
+                                    Turning quiet pages, following plot twists, and unwinding inside stories that slow down a busy mind.
+                                </p>
+                            </div>
+                            <div class="editorial-bottom-bar">
+                                <span class="editorial-media-count" id="count-novel">3 Frames (Photos &amp; Photos)</span>
+                                <span class="editorial-open-btn">Full View &rarr;</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Box 4: FOOD HUNTING -->
+                    <article class="editorial-hobby-box" data-hobby="food">
+                        <div class="editorial-visual-slot">
+                            <img src="images/hobby-food-cover.jpg" alt="Food Hunting"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="editorial-slot-placeholder" style="display: none;">
+                                <span class="slot-num">04</span>
+                                <span class="slot-hint">Photo &amp; Photo</span>
+                            </div>
+                        </div>
+                        <div class="editorial-text-col">
+                            <div>
+                                <div class="editorial-top-line">
+                                    <span>HOBBY 04</span>
+                                    <span>FOOD &amp; TREATS</span>
+                                </div>
+                                <h2 class="editorial-hobby-title">Food Hunting</h2>
+                                <p class="editorial-hobby-desc">
+                                    Exploring new food spots, sweet cravings, and comforting dishes whenever I want a fun outing.
+                                </p>
+                            </div>
+                            <div class="editorial-bottom-bar">
+                                <span class="editorial-media-count" id="count-food">3 Frames (Photos &amp; Videos)</span>
+                                <span class="editorial-open-btn">Full View &rarr;</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Playlist Section Inside hobby.html -->
+        <section class="hobby-playlist-section" id="my-playlist">
+            <div class="container">
+                <div class="hobby-playlist-head">
+                    <div>
+                        <div class="section-eyebrow">
+                            <span>PLAYLIST</span>
+                            <span class="eyebrow-line"></span>
+                        </div>
+                        <h2 class="playlist-sub-heading">
+                            My <span class="kinetic-word">Playlist.</span>
+                        </h2>
+                    </div>
+                    <p class="playlist-sub-lead">
+                        Songs on repeat for quiet nights, long drives, and every mood in between.
+                    </p>
+                </div>
+
+                <div class="playlist-grid">
+                    <!-- Track 01 -->
+                    <article class="song-glass-card">
+                        <div class="song-top-row">
+                            <span>TRACK 01</span>
+                            <span>ON REPEAT</span>
+                        </div>
+                        <div>
+                            <h3 class="song-title">LIFE GOES ON</h3>
+                            <p class="song-artist">BTS</p>
+                        </div>
+                        <p class="song-note">
+                            A song that matches slow evenings and brings instant comfort whenever I press play.
+                        </p>
+                        <audio controls preload="none">
+                            <source src="audio/song-1.mp3" type="audio/mpeg">
+                        </audio>
+                    </article>
+
+                    <!-- Track 02 -->
+                    <article class="song-glass-card">
+                        <div class="song-top-row">
+                            <span>TRACK 02</span>
+                            <span>FEEL GOOD</span>
+                        </div>
+                        <div>
+                            <h3 class="song-title">YELLOW</h3>
+                            <p class="song-artist">TREASURE</p>
+                        </div>
+                        <p class="song-note">
+                            Upbeat energy for bright mornings, getting ready, or lifting my mood on a busy day.
+                        </p>
+                        <audio controls preload="none">
+                            <source src="audio/song-2.mp3" type="audio/mpeg">
+                        </audio>
+                    </article>
+
+                    <!-- Track 03 -->
+                    <article class="song-glass-card">
+                        <div class="song-top-row">
+                            <span>TRACK 03</span>
+                            <span>LATE NIGHT</span>
+                        </div>
+                        <div>
+                            <h3 class="song-title">KIDULT</h3>
+                            <p class="song-artist">SEVENTEEN</p>
+                        </div>
+                        <p class="song-note">
+                            Soft melodies that fit quiet hours, reflection, and winding down before sleep.
+                        </p>
+                        <audio controls preload="none">
+                            <source src="audio/song-3.mp3" type="audio/mpeg">
+                        </audio>
+                    </article>
+
+                    <!-- Track 04 -->
+                    <article class="song-glass-card">
+                        <div class="song-top-row">
+                            <span>TRACK 04</span>
+                            <span>DRAMA &amp; OST</span>
+                        </div>
+                        <div>
+                            <h3 class="song-title">INGAT</h3>
+                            <p class="song-artist">ALYPH</p>
+                        </div>
+                        <p class="song-note">
+                            Emotional vocals and hooks that instantly remind me of favourite drama scenes.
+                        </p>
+                        <audio controls preload="none">
+                            <source src="audio/song-4.mp3" type="audio/mpeg">
+                        </audio>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Full View Modal (3 Frames + Image + Video + Next / Previous + English Caption) -->
+    <div class="hobby-full-modal" id="hobbyFullModal" aria-hidden="true" role="dialog" aria-label="Full Hobby Media View">
+        <div class="hobby-modal-shell">
+            <div class="hobby-modal-header">
+                <h2 class="hobby-modal-topic" id="hobbyModalTopic">Listening to Kpop</h2>
+                <div class="hobby-modal-controls">
+                    <button type="button" class="hobby-glass-btn" id="hobbyPrevBtn">&larr; Prev</button>
+                    <button type="button" class="hobby-glass-btn" id="hobbyNextBtn">Next &rarr;</button>
+                    <button type="button" class="hobby-glass-btn" id="hobbyCloseBtn" aria-label="Close">&times;</button>
+                </div>
+            </div>
+
+            <!-- 3 Frame Pilihan (2 Gambar + 1 Video) -->
+            <div class="hobby-three-frames-grid" id="hobbyThreeFramesGrid"></div>
+
+            <div class="hobby-stage-wrap" id="hobbyStageWrap">
+                <img src="" alt="" id="hobbyFullImg" style="display: none;">
+                <video src="" id="hobbyFullVideo" controls playsinline style="display: none;"></video>
+                <div class="hobby-stage-empty" id="hobbyStageEmpty" style="display: none;">
+                    <strong id="hobbyEmptyTitle">MEDIA SLOT</strong>
+                    <p id="hobbyEmptyPath"></p>
+                </div>
+            </div>
+
+            <div class="hobby-modal-footer">
+                <div class="hobby-modal-meta">
+                    <span class="hobby-type-pill" id="hobbyTypePill">PHOTO</span>
+                    <span class="hobby-modal-counter" id="hobbyModalCounter">1 / 3</span>
+                </div>
+                <p class="hobby-modal-caption" id="hobbyModalCaption"></p>
+                <div class="hobby-thumbs-strip" id="hobbyThumbsStrip"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Back To Top Arrow -->
+    <a href="#top" class="floating-back-top" aria-label="Back to Top" title="Back to Top">&uarr;</a>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 Nur Balqis Alisya &bull; LISYASPHERE. All rights reserved.</p>
+            <a href="#top" class="back-top-link">Back to Top &uarr;</a>
+        </div>
+    </footer>
+
+    <script>
+        (function startLiveClock() {
+            const clockEl = document.getElementById("liveClock");
+            if (!clockEl) return;
+
+            function updateClock() {
+                const now = new Date();
+                const hh = String(now.getHours()).padStart(2, "0");
+                const mm = String(now.getMinutes()).padStart(2, "0");
+                const ss = String(now.getSeconds()).padStart(2, "0");
+                clockEl.textContent = `${hh} ${mm} ${ss}`;
+            }
+
+            updateClock();
+            setInterval(updateClock, 1000);
+        })();
+
+        (function initHobbyFramesModal() {
+            const HOBBY_MEDIA_DATA = {
+                concert: {
+                    title: "Listening to Kpop",
+                    items: [
+                        {
+                            type: "image",
+                            src: "images/hobby-concert-1.jpg",
+                            caption: "Listening to Kpop — Singing along to favourite tracks under stage lights and holding onto the rush of live performances."
+                        },
+                        {
+                            type: "image",
+                            src: "images/hobby-concert-2.jpg",
+                            caption: "Listening to Kpop — Favourite tracks, lightsticks, and unforgettable music moments."
+                        },
+                        {
+                            type: "image",
+                            src: "images/hobby-concert-3.jpg",
+                            caption: "Listening to Kpop — Live energy and favourite song moments."
+                        }
+                    ]
+                },
+                drama: {
+                    title: "Enjoy KDrama & Chinese Drama",
+                    items: [
+                        {
+                            type: "image",
+                            src: "images/hobby-drama-1.jpg",
+                            caption: "Enjoy KDrama & Chinese Drama — Getting swept into emotional storylines, memorable OSTs, and late-night episodes that feel like a reset."
+                        },
+                        {
+                            type: "image",
+                            src: "images/hobby-drama-2.jpg",
+                            caption: "Enjoy KDrama & Chinese Drama — Favourite scenes, comforting plots, and memorable OST moments."
+                        },
+                        {
+                            type: "image",
+                            src: "images/hobby-drama-3.jpg",
+                            caption: "Enjoy KDrama & Chinese Drama — Short clips and highlights from favourite series."
+                        }
+                    ]
+                },
+                novel: {
+                    title: "Reading",
+                    items: [
+                        {
+                            type: "image",
+                            src: "images/hobby-novel-1.jpg",
+                            caption: "Reading — Turning quiet pages, following plot twists, and unwinding inside stories that slow down a busy mind."
+                        },
+                        {
+                            type: "image",
+                            src: "images/hobby-novel-2.jpg",
+                            caption: "Reading — Peaceful reading corners and stories worth slowing down for."
+                        },
+                        {
+                            type: "image",
+                            src: "images/hobby-novel-3.jpg",
+                            caption: "Reading — Flipping through quiet pages and favourite chapters."
+                        }
+                    ]
+                },
+                food: {
+                    title: "Food Hunting",
+                    items: [
+                        {
+                            type: "image",
+                            src: "images/hobby-food-1.jpg",
+                            caption: "Food Hunting — Exploring new food spots, sweet cravings, and comforting dishes whenever I want a fun outing."
+                        },
+                        {
+                            type: "image",
+                            src: "images/hobby-food-2.jpg",
+                            caption: "Food Hunting — Sweet treats, cosy spots, and happy food stops."
+                        },
+                        {
+                            type: "image",
+                            src: "images/hobby-food-3.jpg",
+                            caption: "Food Hunting — Tasty bites and fun food hunting moments."
+                        }
+                    ]
+                }
+            };
+
+            function setup() {
+                const hobbyBoxes = document.querySelectorAll(".editorial-hobby-box");
+                const modal = document.getElementById("hobbyFullModal");
+                const modalTopic = document.getElementById("hobbyModalTopic");
+                const threeFramesGrid = document.getElementById("hobbyThreeFramesGrid");
+                const prevBtn = document.getElementById("hobbyPrevBtn");
+                const nextBtn = document.getElementById("hobbyNextBtn");
+                const closeBtn = document.getElementById("hobbyCloseBtn");
+
+                const fullImg = document.getElementById("hobbyFullImg");
+                const fullVideo = document.getElementById("hobbyFullVideo");
+                const stageEmpty = document.getElementById("hobbyStageEmpty");
+                const emptyTitle = document.getElementById("hobbyEmptyTitle");
+                const emptyPath = document.getElementById("hobbyEmptyPath");
+
+                const typePill = document.getElementById("hobbyTypePill");
+                const modalCounter = document.getElementById("hobbyModalCounter");
+                const modalCaption = document.getElementById("hobbyModalCaption");
+                const thumbsStrip = document.getElementById("hobbyThumbsStrip");
+
+                if (!modal || !threeFramesGrid) return;
+
+                let currentItems = [];
+                let currentTitle = "";
+                let currentIndex = 0;
+
+                function highlightActiveFrame(index) {
+                    const frameCards = threeFramesGrid.querySelectorAll(".hobby-frame-card");
+                    frameCards.forEach((card, idx) => {
+                        card.classList.toggle("active", idx === index);
+                    });
+
+                    const chips = thumbsStrip.querySelectorAll(".hobby-thumb-chip");
+                    chips.forEach((chip, idx) => {
+                        chip.classList.toggle("active", idx === index);
+                    });
+                }
+
+                function showItem(index) {
+                    if (!currentItems.length) return;
+                    currentIndex = (index + currentItems.length) % currentItems.length;
+                    const item = currentItems[currentIndex];
+
+                    modalCounter.textContent = `${currentIndex + 1} / ${currentItems.length}`;
+                    modalCaption.textContent = item.caption || "";
+                    typePill.textContent = item.type === "video" ? "VIDEO" : "PHOTO";
+                    stageEmpty.style.display = "none";
+
+                    if (item.type === "video") {
+                        fullImg.style.display = "none";
+                        fullImg.removeAttribute("src");
+                        fullVideo.style.display = "block";
+                        fullVideo.src = item.src;
+                        fullVideo.onerror = () => {
+                            fullVideo.style.display = "none";
+                            stageEmpty.style.display = "block";
+                            emptyTitle.textContent = "VIDEO SLOT";
+                            emptyPath.textContent = item.src;
+                        };
+                        fullVideo.play().catch(() => {});
+                    } else {
+                        fullVideo.pause();
+                        fullVideo.style.display = "none";
+                        fullVideo.removeAttribute("src");
+                        fullImg.style.display = "block";
+                        fullImg.src = item.src;
+                        fullImg.alt = item.caption || currentTitle;
+                        fullImg.onerror = () => {
+                            fullImg.style.display = "none";
+                            stageEmpty.style.display = "block";
+                            emptyTitle.textContent = "PHOTO SLOT";
+                            emptyPath.textContent = item.src;
+                        };
+                    }
+
+                    highlightActiveFrame(currentIndex);
+                }
+
+                function renderThreeFrames(items, title) {
+                    threeFramesGrid.innerHTML = "";
+                    thumbsStrip.innerHTML = "";
+
+                    items.slice(0, 3).forEach((item, idx) => {
+                        const frameCard = document.createElement("div");
+                        frameCard.className = "hobby-frame-card";
+
+                        const mediaBox = document.createElement("div");
+                        mediaBox.className = "hobby-frame-media";
+
+                        if (item.type === "video") {
+                            const vid = document.createElement("video");
+                            vid.src = item.src;
+                            vid.muted = true;
+                            vid.playsinline = true;
+                            vid.preload = "metadata";
+                            mediaBox.appendChild(vid);
+
+                            const badge = document.createElement("span");
+                            badge.className = "hobby-frame-badge";
+                            badge.textContent = "VIDEO";
+                            mediaBox.appendChild(badge);
+                        } else {
+                            const img = document.createElement("img");
+                            img.src = item.src;
+                            img.alt = item.caption || title;
+                            img.onerror = function () {
+                                this.style.display = "none";
+                                const ph = document.createElement("div");
+                                ph.className = "hobby-frame-placeholder";
+                                ph.innerHTML = `<strong>FRAME ${idx + 1} (PHOTO)</strong><small>${item.src}</small>`;
+                                mediaBox.appendChild(ph);
+                            };
+                            mediaBox.appendChild(img);
+                        }
+
+                        const labelBox = document.createElement("div");
+                        labelBox.className = "hobby-frame-label";
+                        labelBox.textContent = item.type === "video" ? `Frame ${idx + 1}: Video` : `Frame ${idx + 1}: Photo`;
+
+                        frameCard.appendChild(mediaBox);
+                        frameCard.appendChild(labelBox);
+                        frameCard.addEventListener("click", (ev) => {
+                            ev.stopPropagation();
+                            showItem(idx);
+                        });
+                        threeFramesGrid.appendChild(frameCard);
+
+                        const chip = document.createElement("button");
+                        chip.type = "button";
+                        chip.className = "hobby-thumb-chip";
+                        chip.textContent = item.type === "video" ? `Frame ${idx + 1} (Video)` : `Frame ${idx + 1} (Photo)`;
+                        chip.addEventListener("click", (ev) => {
+                            ev.stopPropagation();
+                            showItem(idx);
+                        });
+                        thumbsStrip.appendChild(chip);
+                    });
+                }
+
+                function openHobbyModal(key) {
+                    const data = HOBBY_MEDIA_DATA[key];
+                    if (!data) return;
+
+                    currentTitle = data.title;
+                    currentItems = data.items;
+                    modalTopic.textContent = currentTitle;
+
+                    renderThreeFrames(currentItems, currentTitle);
+                    showItem(0);
+
+                    modal.classList.add("open");
+                    modal.style.display = "flex";
+                    modal.setAttribute("aria-hidden", "false");
+                }
+
+                function closeHobbyModal() {
+                    modal.classList.remove("open");
+                    modal.style.display = "none";
+                    modal.setAttribute("aria-hidden", "true");
+                    fullVideo.pause();
+                    fullVideo.removeAttribute("src");
+                }
+
+                hobbyBoxes.forEach((box) => {
+                    box.addEventListener("click", function (ev) {
+                        ev.preventDefault();
+                        const key = this.getAttribute("data-hobby");
+                        openHobbyModal(key);
+                    });
+                });
+
+                prevBtn?.addEventListener("click", (ev) => {
+                    ev.stopPropagation();
+                    showItem(currentIndex - 1);
+                });
+
+                nextBtn?.addEventListener("click", (ev) => {
+                    ev.stopPropagation();
+                    showItem(currentIndex + 1);
+                });
+
+                closeBtn?.addEventListener("click", (ev) => {
+                    ev.stopPropagation();
+                    closeHobbyModal();
+                });
+
+                modal.addEventListener("click", (e) => {
+                    if (e.target === modal) closeHobbyModal();
+                });
+
+                document.addEventListener("keydown", (e) => {
+                    if (modal.style.display !== "flex" && !modal.classList.contains("open")) return;
+                    if (e.key === "Escape") closeHobbyModal();
+                    if (e.key === "ArrowLeft") showItem(currentIndex - 1);
+                    if (e.key === "ArrowRight") showItem(currentIndex + 1);
+                });
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", setup);
+            } else {
+                setup();
+            }
+        })();
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>

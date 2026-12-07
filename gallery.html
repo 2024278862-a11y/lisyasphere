@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LISYASPHERE | Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Glass & White Floral Hero */
+        .gallery-hero-glass {
+            position: relative;
+            overflow: hidden;
+            padding: 6.5rem 0 3.25rem;
+            background:
+                radial-gradient(circle at 82% 28%, rgba(255, 250, 246, 0.22) 0%, rgba(122, 22, 46, 0.36) 38%, rgba(36, 4, 11, 0.96) 82%),
+                linear-gradient(125deg, #210308 0%, #560b1b 52%, #29040b 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .gallery-hero-glass::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.35;
+            background-image:
+                radial-gradient(circle at 80% 30%, rgba(255, 253, 251, 0.7) 0px, rgba(255, 244, 238, 0.2) 55px, transparent 105px),
+                radial-gradient(circle at 92% 65%, rgba(255, 253, 251, 0.5) 0px, rgba(255, 244, 238, 0.16) 50px, transparent 98px);
+            filter: blur(2px);
+        }
+
+        .gallery-hero-glass > .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 4 Besar Glass Frames Grid */
+        .four-frames-section {
+            padding: 3.5rem 0 5rem;
+        }
+
+        .four-frames-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2rem;
+        }
+
+        .big-category-frame {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border-radius: 26px;
+            overflow: hidden;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow:
+                0 20px 44px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .big-category-frame:hover {
+            transform: translateY(-6px);
+            border-color: rgba(243, 199, 184, 0.72);
+            box-shadow:
+                0 26px 54px rgba(0, 0, 0, 0.52),
+                inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        }
+
+        .big-frame-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 11;
+            overflow: hidden;
+            background: linear-gradient(150deg, rgba(122, 22, 46, 0.48), rgba(26, 3, 9, 0.95));
+        }
+
+        .big-frame-media img,
+        .big-frame-media video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.45s ease;
+        }
+
+        .big-category-frame:hover .big-frame-media img,
+        .big-category-frame:hover .big-frame-media video {
+            transform: scale(1.04);
+        }
+
+        .big-frame-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            color: #fff5f0;
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .big-frame-fallback span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            letter-spacing: 0.1em;
+        }
+
+        .big-frame-fallback small {
+            font-size: 0.76rem;
+            color: rgba(255, 245, 240, 0.72);
+        }
+
+        .big-frame-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.35rem 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(24, 3, 8, 0.48);
+        }
+
+        .big-frame-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.55rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: #fff5f0;
+            margin: 0;
+        }
+
+        .big-frame-sub {
+            font-size: 0.82rem;
+            color: rgba(255, 245, 240, 0.76);
+            margin: 0.2rem 0 0;
+        }
+
+        .big-frame-pill {
+            flex-shrink: 0;
+            padding: 0.48rem 0.95rem;
+            border-radius: 11px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(243, 199, 184, 0.45);
+        }
+
+        /* Modal Senarai Semua Gambar & Video Dalam 1 Frame */
+        .album-drawer-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9990;
+            background: rgba(16, 2, 6, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            overflow-y: auto;
+            padding: 2rem 1.25rem 3.5rem;
+        }
+
+        .album-drawer-modal.open {
+            display: block;
+        }
+
+        .album-drawer-box {
+            max-width: 1040px;
+            margin: 0 auto;
+            border-radius: 24px;
+            padding: 1.75rem;
+            background: rgba(42, 6, 15, 0.92);
+            border: 1px solid rgba(243, 199, 184, 0.35);
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
+        }
+
+        .album-drawer-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .album-drawer-top h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: #fff5f0;
+            margin: 0;
+        }
+
+        .album-items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .album-mini-card {
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .album-mini-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(243, 199, 184, 0.65);
+        }
+
+        .album-mini-media {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            background: #180207;
+            overflow: hidden;
+        }
+
+        .album-mini-media img,
+        .album-mini-media video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .album-mini-badge {
+            position: absolute;
+            bottom: 0.65rem;
+            right: 0.65rem;
+            padding: 0.22rem 0.55rem;
+            border-radius: 8px;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #ffffff;
+            background: rgba(122, 22, 46, 0.85);
+            border: 1px solid rgba(243, 199, 184, 0.45);
+        }
+
+        .album-mini-caption {
+            padding: 0.85rem 0.95rem;
+            font-size: 0.82rem;
+            line-height: 1.45;
+            color: #fff5f0;
+        }
+
+        /* Lightbox Besar Di Tengah Skrin + Next / Previous + Kapsyen Penuh */
+        .gallery-lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(12, 2, 4, 0.93);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .gallery-lightbox.open {
+            display: flex;
+        }
+
+        .modal-glass-btn {
+            cursor: pointer;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: all 0.2s ease;
+        }
+
+        .modal-glass-btn:hover {
+            background: rgba(243, 199, 184, 0.24);
+            border-color: rgba(243, 199, 184, 0.75);
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 1.25rem;
+            right: 1.5rem;
+            width: 44px;
+            height: 44px;
+            font-size: 1.6rem;
+            line-height: 1;
+            z-index: 10001;
+        }
+
+        .lightbox-nav-btn {
+            width: 48px;
+            height: 48px;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-content {
+            max-width: 760px;
+            width: 100%;
+            border-radius: 22px;
+            overflow: hidden;
+            background: rgba(42, 6, 15, 0.96);
+            border: 1px solid rgba(243, 199, 184, 0.38);
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.7);
+        }
+
+        .lightbox-content img,
+        .lightbox-content video {
+            width: 100%;
+            max-height: 66vh;
+            object-fit: contain;
+            background: #120105;
+            display: block;
+        }
+
+        .lightbox-caption {
+            padding: 1.25rem 1.5rem;
+        }
+
+        .lightbox-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .lightbox-cat-chip {
+            padding: 0.28rem 0.75rem;
+            border-radius: 9px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #fff5f0;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(243, 199, 184, 0.45);
+        }
+
+        .lightbox-counter {
+            font-size: 0.78rem;
+            color: rgba(255, 245, 240, 0.72);
+        }
+
+        .lightbox-full-caption {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #fff5f0;
+            margin: 0;
+        }
+
+        /* Butang Anak Panah Back To Top Terapung */
+        .floating-back-top {
+            position: fixed;
+            right: 1.5rem;
+            bottom: 1.5rem;
+            z-index: 950;
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.2rem;
+            color: #ffffff;
+            background: rgba(122, 22, 46, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(243, 199, 184, 0.55);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+
+        .floating-back-top:hover {
+            transform: translateY(-3px);
+            background: rgba(155, 28, 58, 0.92);
+        }
+
+        @media (max-width: 820px) {
+            .four-frames-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-lightbox {
+                flex-wrap: wrap;
+            }
+
+            .lightbox-content {
+                order: -1;
+            }
+        }
+        /* Gaya Kapsul Jam (#liveClock) Supaya Sama Macam Section Lain */
+        .header-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .site-header .live-clock {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.55rem 1.25rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: #fff5f0;
+            background: rgba(34, 4, 10, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+    </style>
+</head>
+<body id="top">
+
+    <!-- Top Navigation Bar -->
+    <header class="site-header">
+        <a href="index.html" class="brand-logo">
+            <span class="brand-star" aria-hidden="true">&#10022;</span>
+            <span class="brand-main">LISYASPHERE</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="biodata.html">Biodata</a></li>
+                <li><a href="experience.html">Experience</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="family.html">Family</a></li>
+                <li><a href="gallery.html" class="active">Gallery</a></li>
+                <li><a href="hobby.html">Hobby</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-meta">
+            <span class="live-clock" id="liveClock" aria-label="Live Local Time">00:00:00</span>
+            <a href="index.html" class="pill-btn outline-only">&larr; Home</a>
+        </div>
+    </header>
+
+    <main>
+       <section class="gallery-hero-glass">
+            <div class="container">
+                <div class="section-eyebrow">
+                    <span>05 / DIGITAL GALLERY</span>
+                    <span class="eyebrow-line"></span>
+                </div>
+                <h1 class="page-heading">
+                    WELCOME TO <span class="kinetic-word">LISYA'S DIGITAL GALLERY.</span>
+                </h1>
+                <p class="page-lead">
+                    Every photo holds a feeling, every video holds a story—welcome to my collection of memories.
+                </p>
+            </div>
+        </section>
+
+        <!-- 4 Frame Besar -->
+        <section class="four-frames-section">
+            <div class="container">
+                <div class="four-frames-grid">
+
+                    <!-- Frame 1: ME AND MYSELF -->
+                    <article class="big-category-frame" data-frame="me-and-myself">
+                        <div class="big-frame-media">
+                            <img src="images/frame-myself.jpg" alt="ME AND MYSELF"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="big-frame-fallback" style="display: none;">
+                                <span>ME AND MYSELF</span>
+                                <small>Photos &amp; Videos</small>
+                            </div>
+                        </div>
+                        <div class="big-frame-footer">
+                            <div>
+                                <h2 class="big-frame-title">ME AND MYSELF</h2>
+                                <p class="big-frame-sub">Photos &amp; videos in one frame</p>
+                            </div>
+                            <span class="big-frame-pill">Open &rarr;</span>
+                        </div>
+                    </article>
+
+                    <!-- Frame 2: HIGHSCHOOL -->
+                    <article class="big-category-frame" data-frame="highschool">
+                        <div class="big-frame-media">
+                            <img src="images/frame-highschool.jpg" alt="HIGHSCHOOL"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="big-frame-fallback" style="display: none;">
+                                <span>HIGHSCHOOL</span>
+                                <small>Photos &amp; Videos</small>
+                            </div>
+                        </div>
+                        <div class="big-frame-footer">
+                            <div>
+                                <h2 class="big-frame-title">HIGHSCHOOL</h2>
+                                <p class="big-frame-sub">Photos &amp; videos in one frame</p>
+                            </div>
+                            <span class="big-frame-pill">Open &rarr;</span>
+                        </div>
+                    </article>
+
+                    <!-- Frame 3: UiTM SEGAMAT -->
+                    <article class="big-category-frame" data-frame="uitm-segamat">
+                        <div class="big-frame-media">
+                            <img src="images/frame-uitm.jpg" alt="UiTM SEGAMAT"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="big-frame-fallback" style="display: none;">
+                                <span>UiTM SEGAMAT</span>
+                                <small>Photos &amp; Videos</small>
+                            </div>
+                        </div>
+                        <div class="big-frame-footer">
+                            <div>
+                                <h2 class="big-frame-title">UiTM SEGAMAT</h2>
+                                <p class="big-frame-sub">Photos &amp; videos in one frame</p>
+                            </div>
+                            <span class="big-frame-pill">Open &rarr;</span>
+                        </div>
+                    </article>
+
+                    <!-- Frame 4: MY FRIENDS -->
+                    <article class="big-category-frame" data-frame="my-friends">
+                        <div class="big-frame-media">
+                            <img src="images/frame-friends.jpg" alt="MY FRIENDS"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="big-frame-fallback" style="display: none;">
+                                <span>MY FRIENDS</span>
+                                <small>Photos &amp; Videos</small>
+                            </div>
+                        </div>
+                        <div class="big-frame-footer">
+                            <div>
+                                <h2 class="big-frame-title">MY FRIENDS</h2>
+                                <p class="big-frame-sub">Photos &amp; videos in one frame</p>
+                            </div>
+                            <span class="big-frame-pill">Open &rarr;</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Semua Gambar & Video Dalam 1 Frame Yang Dipilih -->
+    <div class="album-drawer-modal" id="albumDrawerModal" aria-hidden="true" role="dialog" aria-label="Category Collection">
+        <div class="album-drawer-box">
+            <div class="album-drawer-top">
+                <h2 id="albumDrawerTitle">ME AND MYSELF</h2>
+                <button type="button" class="modal-glass-btn" id="albumDrawerClose" style="padding: 0.45rem 0.9rem; font-size: 1.25rem;" aria-label="Close Collection">&times;</button>
+            </div>
+            <div class="album-items-grid" id="albumItemsGrid"></div>
+        </div>
+    </div>
+
+    <!-- Lightbox Besar Di Tengah Skrin (Kapsyen Penuh + Next / Previous) -->
+    <div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true" role="dialog" aria-label="Full Media Preview">
+        <button type="button" class="modal-glass-btn lightbox-close" id="lightboxClose" aria-label="Close Preview">&times;</button>
+        <button type="button" class="modal-glass-btn lightbox-nav-btn" id="lightboxPrev" aria-label="Previous">&#8592;</button>
+
+        <div class="lightbox-content">
+            <img src="" alt="" id="lightboxImg" style="display: none;">
+            <video src="" id="lightboxVideo" controls playsinline style="display: none;"></video>
+            <div class="lightbox-caption">
+                <div class="lightbox-meta-row">
+                    <span class="lightbox-cat-chip" id="lightboxCat">ME AND MYSELF</span>
+                    <span class="lightbox-counter" id="lightboxCounter">1 / 1</span>
+                </div>
+                <p class="lightbox-full-caption" id="lightboxFullCaption"></p>
+            </div>
+        </div>
+
+        <button type="button" class="modal-glass-btn lightbox-nav-btn" id="lightboxNext" aria-label="Next">&#8594;</button>
+    </div>
+
+    <!-- Anak Panah Ke Atas (Back To Top) -->
+    <a href="#top" class="floating-back-top" aria-label="Back to Top" title="Back to Top">&uarr;</a>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 Nur Balqis Alisya &bull; LISYASPHERE. All rights reserved.</p>
+            <a href="#top" class="back-top-link">Back to Top &uarr;</a>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        /* Data Gambar & Video Dalam Setiap 1 Frame Besar (Boleh Tambah Sebanyak Mana Pun!) */
+        const GALLERY_FRAMES_DATA = {
+            "me-and-myself": {
+                label: "ME AND MYSELF",
+                items: [
+                    { type: "image", src: "images/me-1.jpg", caption: "ME AND MYSELF — Just me, taking things one gentle day at a time." },
+                    { type: "image", src: "images/me-2.jpg", caption: "ME AND MYSELF — Quiet afternoons, soft light, and grateful thoughts." },
+                    { type: "image", src: "images/me-3.jpg", caption: "ME AND MYSELF — Little alisya." },
+                    { type: "image", src: "images/me-4.jpg", caption: "ME AND MYSELF — Another alisya." },
+                    { type: "image", src: "images/me-5.jpg", caption: "ME AND MYSELF — Just alisya." },
+                    { type: "image", src: "images/me-6.jpg", caption: "ME AND MYSELF — In My Own World." },
+                    { type: "image", src: "images/me-7.jpg", caption: "ME AND MYSELF — Little Happiness." },
+                    { type: "image", src: "images/me-8.jpg", caption: "ME AND MYSELF — Cracking The World." },
+                    { type: "image", src: "images/me-9.jpg", caption: "ME AND MYSELF — No Time Limit." }
+                ]
+            },
+            "highschool": {
+                label: "HIGHSCHOOL",
+                items: [
+                    { type: "image", src: "images/highschool-1.jpg", caption: "HIGHSCHOOL — Sweet memories and growing up through high school days." },
+                    { type: "image", src: "images/highschool-2.jpg", caption: "HIGHSCHOOL — Milestones and lessons that stayed with me." },
+                    { type: "video", src: "videos/highschool-1.mp4", caption: "HIGHSCHOOL — Short video clips from school memories." },
+                    { type: "image", src: "images/highschool-3.jpg", caption: "HIGHSCHOOL — Sweet memories and growing up through high school days." },
+                    { type: "image", src: "images/highschool-4.jpg", caption: "HIGHSCHOOL — Milestones and lessons that stayed with me." },
+                    { type: "video", src: "videos/highschool-2.mp4", caption: "HIGHSCHOOL — Short video clips from school memories." },
+                    { type: "image", src: "images/highschool-5.jpg", caption: "HIGHSCHOOL — Sweet memories and growing up through high school days." },
+                    { type: "image", src: "images/highschool-6.jpg", caption: "HIGHSCHOOL — Milestones and lessons that stayed with me." },
+                    { type: "video", src: "videos/highschool-3.mp4", caption: "HIGHSCHOOL — Short video clips from school memories." }
+                ]
+            },
+            "uitm-segamat": {
+                label: "UiTM SEGAMAT",
+                items: [
+                    { type: "image", src: "images/uitm-1.jpg", caption: "UiTM SEGAMAT — Campus days, study sessions, and new chapters." },
+                    { type: "image", src: "images/uitm-2.jpg", caption: "UiTM SEGAMAT — Stepping out of my comfort zone and learning more." },
+                    { type: "video", src: "videos/uitm-1.mp4", caption: "UiTM SEGAMAT — Moving moments around campus." },
+                    { type: "image", src: "images/uitm-3.jpg", caption: "UiTM SEGAMAT — Campus days, study sessions, and new chapters." },
+                    { type: "image", src: "images/uitm-4.jpg", caption: "UiTM SEGAMAT — Stepping out of my comfort zone and learning more." },
+                    { type: "video", src: "videos/uitm-2.mp4", caption: "UiTM SEGAMAT — Moving moments around campus." },
+                    { type: "image", src: "images/uitm-5.jpg", caption: "UiTM SEGAMAT — Campus days, study sessions, and new chapters." },
+                    { type: "image", src: "images/uitm-6.jpg", caption: "UiTM SEGAMAT — Stepping out of my comfort zone and learning more." },
+                    { type: "video", src: "videos/uitm-3.mp4", caption: "UiTM SEGAMAT — Moving moments around campus." }
+                ]
+            },
+            "my-friends": {
+                label: "MY FRIENDS",
+                items: [
+                    { type: "image", src: "images/friends-1.jpg", caption: "MY FRIENDS — Good laughs, warm company, and unforgettable days." },
+                    { type: "image", src: "images/friends-2.jpg", caption: "MY FRIENDS — The people who make ordinary days brighter." },
+                    { type: "video", src: "videos/friends-1.mp4", caption: "MY FRIENDS — Candid video moments together." },
+                    { type: "image", src: "images/friends-3.jpg", caption: "MY FRIENDS — Good laughs, warm company, and unforgettable days." },
+                    { type: "image", src: "images/friends-4.jpg", caption: "MY FRIENDS — The people who make ordinary days brighter." },
+                    { type: "video", src: "videos/friends-2.mp4", caption: "MY FRIENDS — Candid video moments together." },
+                    { type: "image", src: "images/friends-5.jpg", caption: "MY FRIENDS — Good laughs, warm company, and unforgettable days." },
+                    { type: "image", src: "images/friends-6.jpg", caption: "MY FRIENDS — The people who make ordinary days brighter." },
+                    { type: "video", src: "videos/friends-3.mp4", caption: "MY FRIENDS — Candid video moments together." }
+                ]
+            }
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const frameCards = document.querySelectorAll(".big-category-frame");
+            const drawerModal = document.getElementById("albumDrawerModal");
+            const drawerTitle = document.getElementById("albumDrawerTitle");
+            const drawerGrid = document.getElementById("albumItemsGrid");
+            const drawerClose = document.getElementById("albumDrawerClose");
+
+            const lightbox = document.getElementById("galleryLightbox");
+            const lightboxImg = document.getElementById("lightboxImg");
+            const lightboxVideo = document.getElementById("lightboxVideo");
+            const lightboxCat = document.getElementById("lightboxCat");
+            const lightboxCounter = document.getElementById("lightboxCounter");
+            const lightboxFullCaption = document.getElementById("lightboxFullCaption");
+            const lightboxClose = document.getElementById("lightboxClose");
+            const lightboxPrev = document.getElementById("lightboxPrev");
+            const lightboxNext = document.getElementById("lightboxNext");
+
+            let activeLabel = "";
+            let activeItems = [];
+            let currentIndex = 0;
+
+            function renderLightboxItem(index) {
+                if (!activeItems.length) return;
+                currentIndex = (index + activeItems.length) % activeItems.length;
+                const item = activeItems[currentIndex];
+
+                lightboxCat.textContent = activeLabel;
+                lightboxCounter.textContent = (currentIndex + 1) + " / " + activeItems.length;
+                lightboxFullCaption.textContent = item.caption || "";
+
+                if (item.type === "video") {
+                    lightboxImg.style.display = "none";
+                    lightboxImg.removeAttribute("src");
+                    lightboxVideo.style.display = "block";
+                    lightboxVideo.src = item.src;
+                    lightboxVideo.play().catch(() => {});
+                } else {
+                    lightboxVideo.pause();
+                    lightboxVideo.style.display = "none";
+                    lightboxVideo.removeAttribute("src");
+                    lightboxImg.style.display = "block";
+                    lightboxImg.src = item.src;
+                    lightboxImg.alt = item.caption || activeLabel;
+                }
+            }
+
+            function openLightbox(index) {
+                renderLightboxItem(index);
+                lightbox.classList.add("open");
+                lightbox.setAttribute("aria-hidden", "false");
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove("open");
+                lightbox.setAttribute("aria-hidden", "true");
+                lightboxVideo.pause();
+                lightboxVideo.removeAttribute("src");
+            }
+
+            function openAlbumDrawer(frameKey) {
+                const frameData = GALLERY_FRAMES_DATA[frameKey];
+                if (!frameData) return;
+
+                activeLabel = frameData.label;
+                activeItems = frameData.items;
+                drawerTitle.textContent = activeLabel;
+                drawerGrid.innerHTML = "";
+
+                activeItems.forEach((item, idx) => {
+                    const miniCard = document.createElement("article");
+                    miniCard.className = "album-mini-card";
+
+                    const mediaBox = document.createElement("div");
+                    mediaBox.className = "album-mini-media";
+
+                    if (item.type === "video") {
+                        const vid = document.createElement("video");
+                        vid.src = item.src;
+                        vid.muted = true;
+                        vid.loop = true;
+                        vid.playsinline = true;
+                        vid.preload = "metadata";
+                        mediaBox.appendChild(vid);
+
+                        const badge = document.createElement("span");
+                        badge.className = "album-mini-badge";
+                        badge.textContent = "VIDEO";
+                        mediaBox.appendChild(badge);
+                    } else {
+                        const img = document.createElement("img");
+                        img.src = item.src;
+                        img.alt = item.caption || activeLabel;
+                        img.onerror = function () {
+                            this.style.display = "none";
+                            const ph = document.createElement("div");
+                            ph.className = "big-frame-fallback";
+                            ph.innerHTML = "<span style='font-size:1.15rem;'>" + activeLabel + "</span><small>" + item.src + "</small>";
+                            mediaBox.appendChild(ph);
+                        };
+                        mediaBox.appendChild(img);
+                    }
+
+                    const capBox = document.createElement("div");
+                    capBox.className = "album-mini-caption";
+                    capBox.textContent = item.caption || "";
+
+                    miniCard.appendChild(mediaBox);
+                    miniCard.appendChild(capBox);
+                    miniCard.addEventListener("click", () => openLightbox(idx));
+                    drawerGrid.appendChild(miniCard);
+                });
+
+                drawerModal.classList.add("open");
+                drawerModal.setAttribute("aria-hidden", "false");
+            }
+
+            function closeAlbumDrawer() {
+                drawerModal.classList.remove("open");
+                drawerModal.setAttribute("aria-hidden", "true");
+            }
+
+            frameCards.forEach((card) => {
+                card.addEventListener("click", () => {
+                    const key = card.getAttribute("data-frame");
+                    openAlbumDrawer(key);
+                });
+            });
+
+            drawerClose?.addEventListener("click", closeAlbumDrawer);
+            drawerModal?.addEventListener("click", (e) => {
+                if (e.target === drawerModal) closeAlbumDrawer();
+            });
+
+            lightboxClose?.addEventListener("click", closeLightbox);
+            lightboxPrev?.addEventListener("click", () => renderLightboxItem(currentIndex - 1));
+            lightboxNext?.addEventListener("click", () => renderLightboxItem(currentIndex + 1));
+
+            lightbox?.addEventListener("click", (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (lightbox?.classList.contains("open")) {
+                    if (e.key === "Escape") closeLightbox();
+                    if (e.key === "ArrowLeft") renderLightboxItem(currentIndex - 1);
+                    if (e.key === "ArrowRight") renderLightboxItem(currentIndex + 1);
+                } else if (drawerModal?.classList.contains("open") && e.key === "Escape") {
+                    closeAlbumDrawer();
+                }
+            });
+        });
+    </script>
+<script>
+        /* Jam Hidup (#liveClock) — Format Ruang Seperti Section Lain */
+        (function startLiveClock() {
+            const clockEl = document.getElementById("liveClock");
+            if (!clockEl) return;
+
+            function updateClock() {
+                const now = new Date();
+                const hh = String(now.getHours()).padStart(2, "0");
+                const mm = String(now.getMinutes()).padStart(2, "0");
+                const ss = String(now.getSeconds()).padStart(2, "0");
+                clockEl.textContent = `${hh} ${mm} ${ss}`;
+            }
+
+            updateClock();
+            setInterval(updateClock, 1000);
+        })();
+    </script>
+<script>
+        (function startLiveClock() {
+            const clockEl = document.getElementById("liveClock");
+            if (!clockEl) return;
+
+            function updateClock() {
+                const now = new Date();
+                const hh = String(now.getHours()).padStart(2, "0");
+                const mm = String(now.getMinutes()).padStart(2, "0");
+                const ss = String(now.getSeconds()).padStart(2, "0");
+                clockEl.textContent = `${hh} ${mm} ${ss}`;
+            }
+
+            updateClock();
+            setInterval(updateClock, 1000);
+        })();
+    </script>
+</body>
+</html>

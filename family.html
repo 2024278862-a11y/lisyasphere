@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LISYASPHERE | Family — Lisya's Little Sphere</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+
+    <!-- Top Navigation Bar -->
+    <header class="site-header">
+        <a href="index.html" class="brand-logo">
+            <span class="brand-star" aria-hidden="true">&#10022;</span>
+            <span class="brand-main">LISYASPHERE</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="biodata.html">Biodata</a></li>
+                <li><a href="experience.html">Experience</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="family.html" class="active">Family</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="hobby.html">Hobby</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-right-tools">
+            <span class="live-clock-pill" id="movingClock">00:00:00</span>
+            <a href="index.html" class="contact-pill-btn">&#8592; Home</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Subpage Hero dengan Corak Bentuk Cantik & Ayat Family Support -->
+       <!-- Subpage Hero dengan Corak Bentuk & Kad di Sebelah Kanan -->
+        <section class="subpage-hero fam-shape-bg">
+            <div class="shape-motif-layer" aria-hidden="true"></div>
+            <div class="container fam-content-layer">
+                <div class="fam-hero-grid">
+                    <div class="fam-hero-copy">
+                        <div class="section-eyebrow">
+                            <span>04 / FAMILY CIRCLE</span>
+                            <span class="eyebrow-line"></span>
+                        </div>
+                        <h1 class="page-heading">
+                            My <span class="kinetic-word">Family.</span>
+                        </h1>
+                        <p class="page-lead">
+                            <b>Family Support:</b> Through every busy semester at
+                            <abbr title="Universiti Teknologi MARA">UiTM</abbr><sup>&reg;</sup> and every new milestone,
+                            my family stays my strongest foundation—offering <i>steady encouragement, quiet prayers, and
+                            unconditional care</i> whenever I need it most.
+                        </p>
+                    </div>
+
+                    <!-- Kad Hiasan Corak Bentuk di Sebelah Kanan -->
+                    <aside class="fam-hero-motif-card" aria-label="Family circle highlight">
+                        <div class="fam-motif-ring" aria-hidden="true"></div>
+                        <span class="pillar-tag">7 MEMBERS &bull; 1 BOND</span>
+                        <h2 class="fam-motif-title">Seven Hearts, One Home</h2>
+                        <p class="fam-motif-sub">
+                            Muhammad Rashidi &amp; Sapinah &bull; Four Older Brothers &bull; Nur Balqis Alisya
+                        </p>
+                        <div class="fam-motif-pills">
+                            <span>Family Support</span>
+                            <span>Unity</span>
+                            <span>Gratitude</span>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- Family Content -->
+        <section class="content-band fam-shape-bg">
+            <div class="shape-motif-layer shape-motif-soft" aria-hidden="true"></div>
+            <div class="container fam-content-layer">
+
+              <!-- 1. Frame Gambar Keluarga + Corak Hiasan -->
+<style>
+  .lisya-fam-card {
+    margin: 24px 0 28px;
+    padding: 26px;
+    border-radius: 22px;
+    background: linear-gradient(155deg, rgba(84, 9, 26, 0.92), rgba(38, 3, 12, 0.96));
+    border: 1.5px solid rgba(243, 199, 184, 0.45);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    color: #fff5f0;
+  }
+
+  .lisya-fam-kicker {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #f3c7b8;
+    margin-bottom: 6px;
+  }
+
+  .lisya-fam-title {
+    margin: 0 0 8px;
+    font-size: 30px;
+    font-weight: 600;
+    color: #fff5f0;
+  }
+
+  .lisya-fam-note {
+    margin: 0 0 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255, 245, 240, 0.88);
+  }
+
+  .lisya-fam-frame-outer {
+    cursor: pointer;
+    padding: 14px;
+    border-radius: 24px;
+    background: rgba(20, 2, 6, 0.72);
+    border: 2px solid #f3c7b8;
+    transition: transform 0.22s ease, border-color 0.22s ease;
+  }
+
+  .lisya-fam-frame-outer:hover {
+    transform: translateY(-3px);
+    border-color: #fff5f0;
+  }
+
+  .lisya-fam-frame-inner {
+    min-height: 320px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #140105;
+    border: 1px solid rgba(243, 199, 184, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lisya-fam-frame-inner img {
+    width: 100%;
+    max-height: 460px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  .lisya-fam-placeholder {
+    width: 100%;
+    min-height: 320px;
+    padding: 28px 18px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .lisya-fam-star {
+    font-size: 22px;
+    color: #f3c7b8;
+    line-height: 1;
+  }
+
+  .lisya-fam-ph-heading {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #fff5f0;
+  }
+
+  .lisya-fam-ph-file {
+    font-family: monospace;
+    font-size: 13px;
+    color: #f3c7b8;
+    background: rgba(243, 199, 184, 0.12);
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .lisya-fam-ph-desc {
+    font-size: 13px;
+    color: rgba(255, 245, 240, 0.78);
+  }
+</style>
+
+<div class="lisya-fam-card">
+  <span class="lisya-fam-kicker">FAMILY PORTRAIT FRAME &bull; HOME &amp; SUPPORT</span>
+  <h2 class="lisya-fam-title">Our Family Frame</h2>
+  <p class="lisya-fam-note">
+    Simpan gambar keluarga awak sebagai <strong>images/family-portrait.jpg</strong> di dalam folder <strong>images</strong> untuk memenuhi bingkai ini.
+  </p>
+
+  <div class="lisya-fam-frame-outer" id="lisyaFamilyFrameBox" title="Klik untuk buka gambar penuh">
+    <div class="lisya-fam-frame-inner">
+      <img
+        src="images/family-portrait.jpg"
+        alt="Nur Balqis Alisya Family Portrait"
+        id="lisyaFamilyPhoto"
+        onload="this.style.display='block'; document.getElementById('lisyaFamilyPlaceholder').style.display='none';"
+        onerror="this.style.display='none'; document.getElementById('lisyaFamilyPlaceholder').style.display='flex';"
+      >
+
+      <div class="lisya-fam-placeholder" id="lisyaFamilyPlaceholder">
+        <span class="lisya-fam-star">&#10022;</span>
+        <span class="lisya-fam-ph-heading">FAMILY PHOTO FRAME</span>
+        <span class="lisya-fam-ph-file">images/family-portrait.jpg</span>
+        <span class="lisya-fam-ph-desc">Letakkan gambar keluarga awak di dalam folder <strong>images</strong></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const box = document.getElementById("lisyaFamilyFrameBox");
+    const img = document.getElementById("lisyaFamilyPhoto");
+    if (!box || !img) return;
+    box.addEventListener("click", function () {
+      const src = img.getAttribute("src");
+      if (src) window.open(src, "_blank", "noopener,noreferrer");
+    });
+  })();
+</script>
+
+                <!-- 2. Family Members & Relationship -->
+                <div class="luxury-card fam-motion-card reveal-up">
+                    <span class="pillar-tag">FAMILY MEMBERS &bull; RELATIONSHIPS</span>
+                    <h2 class="card-heading">My Family Members</h2>
+                    <p class="edu-desc" style="margin-bottom: 1.25rem;">
+                        A complete look at the people who make up our household and their relationship to one another:
+                    </p>
+
+                    <table class="luxury-table">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Name</th>
+                                <th>Relationship</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1</strong></td>
+                                <td>MUHAMMAD RASHIDI BIN SHAARANI</td>
+                                <td>Father (Ayah)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2</strong></td>
+                                <td>SAPINAH BINTI CHE MUSA</td>
+                                <td>Mother (Mak)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3</strong></td>
+                                <td>MUHAMMAD RIDZWAN BIN MOHAMMAD RASHIDI</td>
+                                <td>First Older Brother (Abang Pertama)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4</strong></td>
+                                <td>AHMAD TARMIZI BIN MUHAMMAD RASHIDI</td>
+                                <td>Second Older Brother (Abang Kedua)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>5</strong></td>
+                                <td>AHMAD BAIHAQI BIN MUHAMMAD RASHIDI</td>
+                                <td>Third Older Brother (Abang Ketiga)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>6</strong></td>
+                                <td>AHMAD BAIJURI BIN MUHAMMAD RASHIDI</td>
+                                <td>Fourth Older Brother (Abang Keempat)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>7</strong></td>
+                                <td>NUR BALQIS ALISYA BINTI MUHAMMAD RASHIDI</td>
+                                <td>Last / Youngest Child (Anak Bongsu / Me)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 3. Family Support Highlights -->
+                <div class="luxury-card fam-motion-card reveal-up">
+                    <h2 class="card-heading">The Strength of Family Support</h2>
+                    <ul class="custom-marker-list">
+                        <li><strong>Parents:</strong> <u>MUHAMMAD RASHIDI BIN SHAARANI</u> and <u>SAPINAH BINTI CHE MUSA</u> anchor our home with guidance, patience, and constant support</li>
+                        <li><strong>Older Brothers:</strong> <strong>MUHAMMAD RIDZWAN</strong>, <strong>AHMAD TARMIZI</strong>, <strong>AHMAD BAIHAQI</strong>, and <strong>AHMAD BAIJURI</strong> stand as four older brothers who bring care and warmth</li>
+                        <li><strong>Youngest Child:</strong> As <strong>NUR BALQIS ALISYA BINTI MUHAMMAD RASHIDI</strong>, having this family support gives me confidence to keep growing</li>
+                    </ul>
+                </div>
+
+                <!-- 4. Chapter Navigation -->
+                <div class="luxury-card reveal-up" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                    <a href="education.html" class="pill-btn outline-only">&#8592; Education</a>
+                    <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+                        <a href="#top" class="pill-btn outline-only">Back to Top &uarr;</a>
+                        <a href="gallery.html" class="pill-btn">Next: Gallery &rarr;</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Back to Top Button -->
+    <a href="#top" class="floating-top-btn" aria-label="Back to top">&#8593;</a>
+
+    <!-- Footer Rasmi -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="brand-main">LISYASPHERE</span>
+                <span class="brand-sub">IMD 318 INDIVIDUAL WEBSITE PROJECT</span>
+            </div>
+
+            <div class="footer-meta">
+                <p><strong>Statement of Responsibility:</strong> Created exclusively for IMD 318 (Introduction to Web Content Management &amp; Design), UiTM.</p>
+                <p>&copy; 2026 Lisyasphere. All Rights Reserved. | Created: 30 Nov 2026 | Last Updated: 30 Nov 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

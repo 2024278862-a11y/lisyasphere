@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LISYASPHERE | Favourite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/favourite.css">
+</head>
+<body id="top">
+
+    <header class="site-header">
+        <a href="index.html" class="brand-logo">
+            <span class="brand-star" aria-hidden="true">&#10022;</span>
+            <span class="brand-main">LISYASPHERE</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="biodata.html">Biodata</a></li>
+                <li><a href="experience.html">Experience</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="family.html">Family</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="hobby.html">Hobby</a></li>
+                <li><a href="favourite.html" class="active">Favourite</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-meta">
+            <span class="live-clock" id="liveClock">00 00 00</span>
+            <a href="index.html" class="pill-btn outline-only">&larr; Home</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="fav-top-banner">
+            <div class="container">
+                <div class="section-eyebrow">
+                    <span>FAVOURITE</span>
+                    <span class="eyebrow-line"></span>
+                </div>
+                <h1 class="page-heading">
+                    My <span class="kinetic-word">Favourite.</span>
+                </h1>
+                <p class="page-lead">
+                    Three sections in one page: Favourite Artist Kpop, Favourite Movie, and Favourite Song.
+                </p>
+                <div class="fav-section-jump">
+                    <a href="#first-section">1. Favourite Artist Kpop</a>
+                    <a href="#second-section">2. Favourite Movie</a>
+                    <a href="#third-section">3. Favourite Song</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FIRST SECTION: FAVOURITE ARTIST KPOP (3 FRAME BERBEZA) -->
+        <section class="first-section" id="first-section">
+            <div class="container">
+                <div class="fav-sec-heading-wrap">
+                    <span class="fav-sec-label">FIRST SECTION</span>
+                    <h2 class="fav-sec-title">Favourite Artist Kpop</h2>
+                </div>
+
+                <div class="kpop-3-frames">
+                    <div class="kpop-card" data-kpop-idx="0">
+                        <div class="kpop-frame-shape-1">
+                            <img src="images/kpop-artist-1.jpg" alt="Kpop Artist Frame 1"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="fav-empty-slot" style="display: none;">
+                                <span>Frame 01</span>
+                                <small>images/kpop-artist-1.jpg</small>
+                            </div>
+                        </div>
+                        <h3 class="kpop-card-title">Kpop Artist 01</h3>
+                    </div>
+
+                    <div class="kpop-card" data-kpop-idx="1">
+                        <div class="kpop-frame-shape-2">
+                            <img src="images/kpop-artist-2.jpg" alt="Kpop Artist Frame 2"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="fav-empty-slot" style="display: none;">
+                                <span>Frame 02</span>
+                                <small>images/kpop-artist-2.jpg</small>
+                            </div>
+                        </div>
+                        <h3 class="kpop-card-title">Kpop Artist 02</h3>
+                    </div>
+
+                    <div class="kpop-card" data-kpop-idx="2">
+                        <div class="kpop-frame-shape-3">
+                            <img src="images/kpop-artist-3.jpg" alt="Kpop Artist Frame 3"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="fav-empty-slot" style="display: none;">
+                                <span>Frame 03</span>
+                                <small>images/kpop-artist-3.jpg</small>
+                            </div>
+                        </div>
+                        <h3 class="kpop-card-title">Kpop Artist 03</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECOND SECTION: FAVOURITE MOVIE (3 FRAME BERBEZA) -->
+        <section class="second-section" id="second-section">
+            <div class="container">
+                <div class="fav-sec-heading-wrap">
+                    <span class="fav-sec-label">SECOND SECTION</span>
+                    <h2 class="fav-sec-title">Favourite Movie</h2>
+                </div>
+
+                <div class="movie-3-frames">
+                    <div class="movie-card" data-movie-idx="0">
+                        <div class="movie-frame-style-1">
+                            <img src="images/fav-movie-1.jpg" alt="Favourite Movie Frame 1"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="fav-empty-slot" style="display: none;">
+                                <span>Frame 01</span>
+                                <small>images/fav-movie-1.jpg</small>
+                            </div>
+                        </div>
+                        <h3 class="movie-card-title">Movie 01</h3>
+                    </div>
+
+                    <div class="movie-card" data-movie-idx="1">
+                        <div class="movie-frame-style-2">
+                            <img src="images/fav-movie-2.jpg" alt="Favourite Movie Frame 2"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="fav-empty-slot" style="display: none;">
+                                <span>Frame 02</span>
+                                <small>images/fav-movie-2.jpg</small>
+                            </div>
+                        </div>
+                        <h3 class="movie-card-title">Movie 02</h3>
+                    </div>
+
+                    <div class="movie-card" data-movie-idx="2">
+                        <div class="movie-frame-style-3">
+                            <img src="images/fav-movie-3.jpg" alt="Favourite Movie Frame 3"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="fav-empty-slot" style="display: none;">
+                                <span>Frame 03</span>
+                                <small>images/fav-movie-3.jpg</small>
+                            </div>
+                        </div>
+                        <h3 class="movie-card-title">Movie 03</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- THIRD SECTION: FAVOURITE SONG (4 FRAME BERBEZA) -->
+        <section class="third-section" id="third-section">
+            <div class="container">
+                <div class="fav-sec-heading-wrap">
+                    <span class="fav-sec-label">THIRD SECTION</span>
+                    <h2 class="fav-sec-title">Favourite Song</h2>
+                </div>
+
+                <div class="song-4-frames">
+                    <div class="song-box-1">
+                        <span class="song-frame-tag">SONG FRAME 01</span>
+                        <h3 class="song-box-title">Favourite Song 01</h3>
+                        <p class="song-box-artist">Artist Name</p>
+                        <audio controls preload="none">
+                            <source src="audio/fav-song-1.mp3" type="audio/mpeg">
+                        </audio>
+                    </div>
+
+                    <div class="song-box-2">
+                        <span class="song-frame-tag">SONG FRAME 02</span>
+                        <h3 class="song-box-title">Favourite Song 02</h3>
+                        <p class="song-box-artist">Artist Name</p>
+                        <audio controls preload="none">
+                            <source src="audio/fav-song-2.mp3" type="audio/mpeg">
+                        </audio>
+                    </div>
+
+                    <div class="song-box-3">
+                        <span class="song-frame-tag">SONG FRAME 03</span>
+                        <h3 class="song-box-title">Favourite Song 03</h3>
+                        <p class="song-box-artist">Artist Name</p>
+                        <audio controls preload="none">
+                            <source src="audio/fav-song-3.mp3" type="audio/mpeg">
+                        </audio>
+                    </div>
+
+                    <div class="song-box-4">
+                        <span class="song-frame-tag">SONG FRAME 04</span>
+                        <h3 class="song-box-title">Favourite Song 04</h3>
+                        <p class="song-box-artist">Artist Name</p>
+                        <audio controls preload="none">
+                            <source src="audio/fav-song-4.mp3" type="audio/mpeg">
+                        </audio>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <a href="#top" class="floating-back-top" aria-label="Back to Top" title="Back to Top">&uarr;</a>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 Nur Balqis Alisya &bull; LISYASPHERE. All rights reserved.</p>
+            <a href="#top" class="back-top-link">Back to Top &uarr;</a>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/favourite.js"></script>
+</body>
+</html>
